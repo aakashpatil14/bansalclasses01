@@ -1,0 +1,4 @@
+node_modules/
+.env
+public/logo.png
+.DS_Store

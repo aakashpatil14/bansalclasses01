@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin — Enquiries</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header small">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="logo.png" alt="Moshi Study Center logo" class="logo" />
+      </div>
+      <div class="admin-actions">
+        <button id="btnExport" class="btn ghost">Export CSV</button>
+        <button id="btnRefresh" class="btn">Refresh</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="toolbar">
+        <div class="search">
+          <label for="search" class="sr-only">Search</label>
+          <input id="search" placeholder="Search by name, mobile, or class" />
+          <button id="btnSearch" class="btn icon">Search</button>
+        </div>
+        <div id="count" class="results-count">Showing 0 records</div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="results" class="table" aria-describedby="count">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Full name</th>
+              <th>Class</th>
+              <th>Mobile (Student)</th>
+              <th>Mobile (Parent)</th>
+              <th>Created At</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div id="detail" class="detail-panel" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>&copy; <span id="yearAdmin"></span> Moshi Study Center</small>
+    </div>
+  </footer>
+
+  <script>document.getElementById('yearAdmin').textContent = new Date().getFullYear();</script>
+  <script src="admin.js"></script>
+  <script>
+    document.getElementById('btnExport').addEventListener('click', async () => {
+      try {
+        const rows = await fetch('/api/enquiries').then(r => r.json());
+        if (!rows || !rows.length) return alert('No records to export');
+        const keys = Object.keys(rows[0]);
+        const csv = [
+          keys.join(','),
+          ...rows.map(r => keys.map(k => {
+            const v = r[k] === undefined || r[k] === null ? '' : r[k];
+            return '"' + String(typeof v === 'object' ? JSON.stringify(v) : v).replace(/"/g, '""') + '"';
+          }).join(','))
+        ].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'enquiries.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        alert('Export failed');
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>

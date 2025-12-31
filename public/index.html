@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Enquiry — Moshi Study Center</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="logo.png" alt="Moshi Study Center logo" class="logo" />
+      </div>
+      <!-- <nav class="contact-strip" aria-hidden="false">
+        <span><strong>Akurdi:</strong> 9145541134</span>
+        <span><strong>Moshi:</strong> 9158486123</span>
+        <span><strong>Nigdi:</strong> 9145541134</span>
+      </nav> -->
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card form-card" aria-labelledby="form-title">
+      <h2 id="form-title">Enquiry Form</h2>
+      <p class="lead">Please fill the details below. Fields marked with * are required.</p>
+
+      <form id="enquiryForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="first_name">First name *</label>
+            <input id="first_name" name="first_name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="middle_name">Middle name</label>
+            <input id="middle_name" name="middle_name" />
+          </div>
+
+          <div class="form-group">
+            <label for="last_name">Surname *</label>
+            <input id="last_name" name="last_name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="class">Class</label>
+            <select id="class" name="class" required>
+              <option value="">Select class</option>
+              <option value="7th">7th</option>
+              <option value="8th">8th</option>
+              <option value="9th">9th</option>
+              <option value="10th">10th</option>
+              <option value="11th">11th</option>
+              <option value="12th">12th</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="college_school">College / School</label>
+            <input id="college_school" name="college_school" />
+          </div>
+
+          <div class="form-group">
+            <label for="last_year_percent">Last Year %</label>
+            <input id="last_year_percent" name="last_year_percent" inputmode="numeric" />
+          </div>
+
+          <div class="form-group full">
+            <label>Medium</label>
+            <div class="chip-group">
+              <label class="chip"><input type="checkbox" name="mediums" value="Semi Medium"> Semi Medium</label>
+              <label class="chip"><input type="checkbox" name="mediums" value="English Medium"> English Medium</label>
+              <label class="chip"><input type="checkbox" name="mediums" value="CBSE"> CBSE</label>
+              <label class="chip"><input type="checkbox" name="mediums" value="ICSE"> ICSE</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="dob">Date of Birth</label>
+            <input id="dob" type="date" name="dob" />
+          </div>
+
+          <div class="form-group">
+            <label for="mobile_parent">Mobile (Parent) *</label>
+            <input id="mobile_parent" name="mobile_parent" required inputmode="tel" />
+          </div>
+
+          <div class="form-group">
+            <label for="mobile_student">Mobile (Student)</label>
+            <input id="mobile_student" name="mobile_student" inputmode="tel" />
+          </div>
+
+          <div class="form-group">
+            <label for="whatsapp">WhatsApp</label>
+            <input id="whatsapp" name="whatsapp" inputmode="tel" />
+          </div>
+
+          <div class="form-group full">
+            <label for="father_occupation">Father's Occupation</label>
+            <input id="father_occupation" name="father_occupation" />
+          </div>
+
+          <div class="form-group full">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" rows="3"></textarea>
+          </div>
+
+          <div class="form-group full">
+            <label>Foundation</label>
+            <div class="chip-group">
+              <label class="chip"><input type="checkbox" name="foundation" value="Scholarship"> Scholarship</label>
+              <label class="chip"><input type="checkbox" name="foundation" value="Dr. Homibhaha"> Dr. Homibhaha</label>
+              <label class="chip"><input type="checkbox" name="foundation" value="Olympiad"> Olympiad</label>
+              <label class="chip"><input type="checkbox" name="foundation" value="MTSE"> MTSE</label>
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label>Courses</label>
+            <div class="chip-group">
+              <label class="chip"><input type="checkbox" name="courses" value="NEET"> NEET</label>
+              <label class="chip"><input type="checkbox" name="courses" value="JEE"> JEE</label>
+              <label class="chip"><input type="checkbox" name="courses" value="MHT-CET"> MHT-CET</label>
+              <label class="chip"><input type="checkbox" name="courses" value="REPT"> REPT</label>
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label>How did you know about us?</label>
+            <div class="chip-group wrap">
+              <label class="chip"><input type="checkbox" name="known_by" value="Boost/TSE Exam"> Boost/TSE Exam</label>
+              <label class="chip"><input type="checkbox" name="known_by" value="Paper Advt"> Paper Advt</label>
+              <label class="chip"><input type="checkbox" name="known_by" value="TV Advt"> TV Advt</label>
+              <label class="chip"><input type="checkbox" name="known_by" value="Student's Ref"> Student's Ref</label>
+              <label class="chip"><input type="checkbox" name="known_by" value="Employee Ref"> Employee Ref</label>
+              <label class="chip"><input type="checkbox" name="known_by" value="Other"> Other</label>
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label for="remark">Remark</label>
+            <textarea id="remark" name="remark" rows="3"></textarea>
+          </div>
+
+          <!-- Counselling -->
+          <fieldset class="form-group full" id="counselling_section">
+            <legend>Counselling</legend>
+            <div class="form-row" style="display:flex;gap:16px;flex-wrap:wrap">
+              <div style="flex:1;min-width:300px">
+                <label class="text-muted">Points to be discussed / done</label>
+                <div class="chip-group column" style="gap:8px; margin-top:8px;">
+                  <label class="chip"><input type="checkbox" name="counselling_points" value="Welcome to parents and students"> Welcome to parents and students</label>
+                  <label class="chip"><input type="checkbox" name="counselling_points" value="Introduce yourself and history"> Introduce yourself and history</label>
+                  <label class="chip"><input type="checkbox" name="counselling_points" value="Ask student and brief"> Ask student and brief</label>
+                  <label class="chip"><input type="checkbox" name="counselling_points" value="Needs of classes"> Needs of classes</label>
+                  <label class="chip"><input type="checkbox" name="counselling_points" value="Why us"> Why us?</label>
+                  <label class="chip"><input type="checkbox" name="counselling_points" value="Syllabus / Academic Planner"> Syllabus / Academic Planner</label>
+                  <label class="chip"><input type="checkbox" name="counselling_points" value="Faculty Team"> Faculty Team</label>
+                  <label class="chip"><input type="checkbox" name="counselling_points" value="Doubt session"> Doubt session</label>
+                  <label class="chip"><input type="checkbox" name="counselling_points" value="DPP, Modules"> DPP, Modules</label>
+                  <label class="chip"><input type="checkbox" name="counselling_points" value="Study Materials, Bag, T-Shirt"> Study Materials, Bag, T-Shirt</label>
+                  <label class="chip"><input type="checkbox" name="counselling_points" value="Fortnightly Test"> Fortnightly Test</label>
+                  <label class="chip"><input type="checkbox" name="counselling_points" value="Tests / Results"> Tests / Results</label>
+                  <label class="chip"><input type="checkbox" name="counselling_points" value="Infrastructure"> Infrastructure</label>
+                  <label class="chip"><input type="checkbox" name="counselling_points" value="Fees"> Fees</label>
+                  <label class="chip"><input type="checkbox" name="counselling_points" value="Total Fees"> Total Fees</label>
+                  <label class="chip"><input type="checkbox" name="counselling_points" value="Discounts"> Discounts</label>
+                  <label class="chip"><input type="checkbox" name="counselling_points" value="Final Fees"> Final Fees</label>
+                </div>
+              </div>
+
+              <div style="flex:1;min-width:300px">
+                <label for="parent_feedback">Parent's Feedback / Conversation</label>
+                <textarea id="parent_feedback" name="parent_feedback" rows="12" placeholder="Write parent's feedback here..."></textarea>
+              </div>
+            </div>
+
+            <div style="margin-top:12px">
+              <label class="text-muted">Counselling Notices (acknowledgement)</label>
+              <div class="chip-group" style="margin-top:8px;">
+                <label class="chip"><input type="checkbox" name="counselling_notices" value="All fees non-refundable"> All fees non-refundable</label>
+                <label class="chip"><input type="checkbox" name="counselling_notices" value="Fees discount t&c apply"> Fees discount t&c apply</label>
+                <label class="chip"><input type="checkbox" name="counselling_notices" value="Attendance policies explained"> Attendance policies explained</label>
+              </div>
+            </div>
+          </fieldset>
+
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Submit Enquiry</button>
+          <button type="reset" class="btn ghost">Reset</button>
+          <div id="status" class="status" role="status" aria-live="polite"></div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>&copy; <span id="year"></span> Moshi Study Center — All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="form.js"></script>
+</body>
+</html>
